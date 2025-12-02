@@ -31,7 +31,7 @@ export default function AccountDetail() {
     },
   });
 
-  // ✅ Prefill form when user data is available
+  //  Prefill form when user data is available
   useEffect(() => {
     if (user) {
       reset({

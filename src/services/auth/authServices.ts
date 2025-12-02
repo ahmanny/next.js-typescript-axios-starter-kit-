@@ -13,6 +13,11 @@ export const loginUser = async (credential: { email: string, password: string })
     const { data } = await API.post("/authentication/login", credential);
     return data
 }
+// login user
+export const googleLogin = async (payload: { access_token: string }) => {
+    const { data } = await API.post("/authentication/google", payload);
+    return data
+}
 
 export const loginAdmin = async (credential: { email: string, password: string }) => {
     const { data } = await API.post("/authentication/login", credential);

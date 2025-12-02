@@ -1,34 +1,13 @@
 "use client";
 
-import BrowseFashion from "@/components/homepage/BrowseFashion";
-import Hero from "@/components/homepage/Hero";
-import HomepageTab from "@/components/homepage/HomepageTab";
-import SpecialOffer from "@/components/homepage/SpecialOffer";
-import BestsellingProducts from "@/components/product/productCarousels/BestsellingProducts";
-import { useFetchHomeProducts } from "@/services/products/productQueries";
-
 export default function page() {
-  const { data, isLoading, isError } = useFetchHomeProducts();
   return (
     <div className="w-full flex flex-col justify-center">
-      <Hero />
-      <div className=" py-20">
-        <SpecialOffer />
-      </div>
-      <div>
-        <BestsellingProducts
-          isLoading={isLoading}
-          bestSelling={data?.bestSelling || []}
-        />
-      </div>
-      <BrowseFashion />
-      <div>
-        <HomepageTab
-          isLoading={isLoading}
-          featuredProducts={data?.featured || []}
-          latestProducts={data?.latest || []}
-        />
-      </div>
+      <h1 className="heading-h5 text-foreground-f1 mb-8">Home Page</h1>
+      <p className="text-foreground-f2">
+        Welcome to our e-commerce shop! Browse our collection of products and
+        enjoy a seamless shopping experience.
+      </p>
     </div>
   );
 }
